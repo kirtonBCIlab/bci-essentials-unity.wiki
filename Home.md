@@ -34,5 +34,5 @@ Note - tested with Uniy version 2021.3.15.f1, other editor versions might work b
 *Under development*
 
 # API reference
-*Under development*
+[API documentation](https://kirtonbcilab.github.io/APIdocs-for-bci-essentials-python) – **In progress**
 
