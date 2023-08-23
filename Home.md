@@ -1,6 +1,6 @@
-Welcome to the `bci-essentials-unity` wiki!
+Welcome to the [`bci-essentials-unity`](https://github.com/kirtonBCIlab/bci-essentials-unity) wiki!
 
-This library contains a Unity package for development of BCI applications. This environment needs [`bci-essentials-python`](https://github.com/kirtonBCIlab/bci-essentials-python) to work properly.
+This library contains a Unity package for development of BCI applications. This environment needs [`bci-essentials-python`](https://github.com/kirtonBCIlab/bci-essentials-python/wiki) to work properly.
 
 # Getting started
 ## Install into Unity Project
