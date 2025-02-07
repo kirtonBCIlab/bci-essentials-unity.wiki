@@ -9,10 +9,10 @@ The following steps will guide you through the creation of a skeleton project to
 1. Create an empty Unity project
 2. Install the [LSL4Unity Package](https://github.com/labstreaminglayer/LSL4Unity) using git URL: `https://github.com/labstreaminglayer/LSL4Unity.git` through the Unity package manager
 3. Clone this repository into your project's `Packages` folder as `com.bci4kids.bciessentials` - ***The Folder Name Has to Match***
- - `git clone https://github.com/kirtonBCIlab/bci-essentials-unity.git Packages\com.bci4kids.bciessentials`
+    - `git clone https://github.com/kirtonBCIlab/bci-essentials-unity.git Packages\com.bci4kids.bciessentials`
 4. Make a symbolic link `Assets/Samples` pointing to `Packages/com.bci4kids.bciessentials/Samples~`
-- On Windows: `mklink /d Assets\Samples ..\Packages\com.bci4kids.bciessentials\Samples~`
-- On MacOs/Linux: `ln -s Packages/com.bci4kids.bciessentials/Samples~ Assets/Samples`
+   - Windows: `mklink /d Assets\Samples ..\Packages\com.bci4kids.bciessentials\Samples~`
+   - MacOs/Linux: `ln -s Packages/com.bci4kids.bciessentials/Samples~ Assets/Samples`
 
 *This will enable you to see and edit project samples in the Unity editor*
 
@@ -44,10 +44,10 @@ The following scripts will automate the following setup process:
 
 ### Windows:
 1. Copy text content into `bci-essentials_unity_setup.bat` *(or any other name.bat)*
-2. Update project path and Unity version variables as needed
-3. Move new batch script to your Unity projects directory
-4. Run the batch script by double-clicking it
-5. Close the Unity window once the new project is open
+    - Update project path and Unity version variables as needed
+2. Move new batch script to your Unity projects directory
+3. Run the batch script by double-clicking it
+4. Close the Unity window once the new project is open
 
 *If the script fails to create a symbolic link, you may have to enable developer mode or run it as an administrator*
 ```bat
@@ -105,10 +105,10 @@ goto :end
 
 ### MacOS *(untested)*
 1. Copy text content into `bci-essentials_unity_setup.sh` *(or any other name.sh)*
-2. Update project path and Unity version variables as needed
-3. Move new bash script to your Unity projects directory
-4. Run the bash script by right clicking on it and selecting run
-5. Close the Unity window once the new project is open
+    - Update project path and Unity version variables as needed
+2. Move new bash script to your Unity projects directory
+3. Run the bash script by right clicking on it and selecting run
+4. Close the Unity window once the new project is open
 
 *This script has not been tested*
 ```bash
