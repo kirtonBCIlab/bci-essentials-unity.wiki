@@ -1,11 +1,11 @@
 In addition to the provided paradigm controller behaviours, you can use the LSL framework to communicate directly with BCI Essentials python.
 
 # Writing Markers
-BCI Essentials is controlled using marker strings sent as LSL samples, which come in two broad types: [Command Markers](#command-markers) and [Event Markers](#event-markers). The `LSLMarkerStreamWriter` component and related types are provided to streamline this process and improve clarity by explicitly defining the supported set of markers. To use it yourself, simply add the component to a unity scene and use any of the public `Push..Marker` methods using a Marker class or an explicit helper overload:
+BCI Essentials is controlled using marker strings sent as LSL samples, which come in two broad types: [Command Markers](#command-markers) and [Event Markers](#event-markers). The `LSLMarkerWriter` component and related types are provided to streamline this process and improve clarity by explicitly defining the supported set of markers. To use it yourself, simply add the component to a unity scene and use any of the public `Push..Marker` methods using a Marker class or an explicit helper overload:
 ```cs
 using BCIEssentials.LSLFramework;
 
-LSLMarkerStreamWriter OutStream = GetComponent<LSLMarkerStreamWriter>();
+LSLMarkerWriter OutStream = GetComponent<LSLMarkerWriter>();
 
 OutStream.PushTrialStartedMarker();
 // or
