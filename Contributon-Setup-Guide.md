@@ -112,7 +112,7 @@ goto :end
 
 *This script has not been tested*
 ```bash
-!/bin/bash
+#!/bin/bash
 PROJECT_PATH="BCI Essentials Unity"
 UNITY_VERSION=2021.3.15f1
 UNITY_PATH="/Applications/Unity/Hub/Editor/${UNITY_VERSION}/Unity.app/Contents/MacOS/Unity"
