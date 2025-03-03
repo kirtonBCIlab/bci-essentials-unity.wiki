@@ -122,7 +122,7 @@ echo "Please close the unity window once it is complete"
 
 "${UNITY_PATH}" -createProject "${PROJECT_PATH}"
 
-if [ -d "${PROJECT_PATH}"]; then
+if [ -d "${PROJECT_PATH}" ]; then
     echo "Project created."
     cd "${PROJECT_PATH}"
 
