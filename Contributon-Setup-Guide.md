@@ -12,7 +12,7 @@ The following steps will guide you through the creation of a skeleton project to
     - `git clone https://github.com/kirtonBCIlab/bci-essentials-unity.git Packages\com.bci4kids.bciessentials`
 4. Make a symbolic link `Assets/Samples` pointing to `Packages/com.bci4kids.bciessentials/Samples~`
    - Windows: `mklink /d Assets\Samples ..\Packages\com.bci4kids.bciessentials\Samples~`
-   - MacOs/Linux: `ln -s entire-path-to-package/Packages/com.bci4kids.bciessentials/Samples~ Assets/Samples`
+   - MacOs/Linux: `ln -s -- "${pwd}/Packages/com.bci4kids.bciessentials/Samples~" Assets/Samples`
 
 *This will enable you to see and edit project samples in the Unity editor*
 
