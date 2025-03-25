@@ -9,12 +9,12 @@ Follow these instructions to install BCI Essentials as a package to an existing 
 1. Install [LSL4Unity Package](https://github.com/labstreaminglayer/LSL4Unity) using git URL: `https://github.com/labstreaminglayer/LSL4Unity.git`
 2. Install [BCI Essentials package](https://github.com/kirtonBCIlab/bci-essentials-unity) using git URL: `https://github.com/kirtonBCIlab/bci-essentials-unity.git`
 
-Note - tested with Uniy version 2021.3.15.f1, other editor versions might work but they have not been tested.
+Note - tested with Unity version 2021.3.15.f1, other editor versions might work but they have not been tested.
 
 ## Running Sample
-1. Using Package Manager, select the BCI Essentials package and import the sample named `Original P300 Controller`
-1. Open the test scene located in: `Assets > Samples > BCI Essentials > 1.0.0 > Original P300 Controller > Scenes > P300Training.Unity`
-1. Select the `P300` object in the Hierarchy menu on the left hand side. This will open the inspector on the right hand side. Here you can modify the settings for the P300 controller.
+1. Using Package Manager, select the BCI Essentials package and import the sample named `P300 Example`
+1. Open the test scene located in: `Assets > Samples > BCI Essentials > 1.3.x > P300 Example > Scenes > P300Training.Unity`
+1. Select the `P300 Behaviour` object in the Hierarchy menu on the left hand side. This will open the inspector on the right hand side. Here you can modify the settings for the P300 controller behaviour.
 1. Select the `play` button at the top-middle of the window.
 1. You are now running a P300 BCI paradigm. You can use the keys detailed below to control the interface.
 
