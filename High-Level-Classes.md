@@ -9,7 +9,7 @@ The static implementation of `BCIController` provides the simplest way to drive 
 However, certain use cases may require greater configuration. The `BCIControllerInstance` is meant to address these situations, notably the possible need for multiple controllers. This component version of the BCI controller can be targeted explicitly for registration by behaviours and keyboard shortcuts. LSL stream components can also be specified for greater configuration, but will otherwise be built on demand.
 
 ## Keyboard Shortcuts
-A script is provided to easily bind key presses to the primary `BCIController` methods, replacing functionality that used to live directly in the BCI controller.
+The `BCIControllerShortcuts` script is provided to easily bind key presses to the primary `BCIController` methods, replacing functionality that used to live directly in the BCI controller.
 
 # Stimulus Objects
 Controller behaviours rely on the `SPO` *(Stimulus Presenting Object)* script to represent visual instances able to display arbitrary stimulus when prompted, which can be defined by unity events in the inspector or through inheritance. A number of common `StimulusEffect`s are implemented that can be used by an `SPO` component.
