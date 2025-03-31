@@ -31,6 +31,8 @@ Some markers are explicit strings sent to indicate a change of state, directly c
 
 ## Event Markers
 The primary data driver and communication structure used by BCI Essentials are paradigm-specific markers describing discrete instances of stimulus and/or expected activity. Pushing an event marker through LSL will mark it with a timestamp, enabling the python back end to associate stimulus events and/or periods of expected behaviour with incoming data for classification.
+
+***`Push..Marker` method arguments may not be ordered the same as markers they output.***
 | Format | Example | Description |
 | --- | --- | --- |
 | `mi,{count},{target},{length}` | `mi,1,0,2.5` | Motor imagery training window |
