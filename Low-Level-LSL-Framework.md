@@ -50,6 +50,8 @@ The primary data driver and communication structure used by BCI Essentials are p
 | length | Time length in seconds of training or classification window |
 | ...frequencies | Spread list of frequencies that stimulus objects are flashing at |
 | active | Index/Indices/ID(s) of objects currently presenting stimulus |
+#### Object/Class Indexing
+Provided marker classes and write methods are 0-indexed in regards to objects/classes, and will "translate" to the 1-indexed markers and response python back-end expects. This "translation" has to be done manually if working with raw marker strings.
 
 
 # Reading Markers
