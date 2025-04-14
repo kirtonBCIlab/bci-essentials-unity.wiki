@@ -7,7 +7,7 @@ In most cases, the primary targets are:
 # Controller Behaviour *- `BCIControllerBehavior`*
 Specifies stimulus routines, training, and marker communication to be "driven" by the `BCIController`.
 
-## `RunStimulusRoutine`
+- `RunStimulusRoutine`  
 Defines a discrete yielding method to run a single stimulus pass. Not relevant to continual stimulus paradigms.
 ```cs
 // P300ControllerBehavior.cs
@@ -48,13 +48,13 @@ protected IEnumerator RunSingleFlash
 }
 ```
 
-## `SetUpForStimulusRun`
+- `SetUpForStimulusRun`  
 Configure script members and references in preparation for a stimulus run. Called before `RunStimulusRoutine` when a run is triggered by `StartStimulusRun`. 
 
-## `CleanUpAfterStimulusRun`
+- `CleanUpAfterStimulusRun`  
 Reset script member and reference configuration after a stimulus run has completed. Called after `RunStimulusRoutine` when a run is triggered by `StartStimulusRun` or interrupted by `StopStimulusRun`.
 
-## `UpdateObjectListConfiguration`
+- `UpdateObjectListConfiguration`  
 Configure script members based on a newly populated list of selectable objects.
 ```cs
 // MIControllerBehavior.cs
@@ -67,20 +67,20 @@ protected override void UpdateObjectListConfiguration()
 }
 ```
 
-## `MakeSelection`, `MakeSelectionAtEndOfRun`
+- `MakeSelection`, `MakeSelectionAtEndOfRun`  
 Select a class or object in response to a prediction from BCI-Essentials Python. Defaults to calling `Select` on the relevant object, but this behaviour isn't relevant to certain paradigms such as Motor Imagery.
 
-## `Run...TrainingRoutine`
+- `Run...TrainingRoutine`  
 Define yielding training routines by type. The base implementation of automated training should be sufficient in most cases, but other types of training need to be more specific to the use case. Used by `StartTraining` if the specified type has been implemented.
-- Automated
-- User
-- Iterative
-- Single
+  - Automated
+  - User
+  - Iterative
+  - Single
 
-### `UpdateClassifier`
+- `UpdateClassifier`  
 Tell BCI-Essentials Python to update the classifier. Unimplemented by default as this behaviour is not relevant to all paradigms.
 
-### `WaitForStimulusToComplete`
+- `WaitForStimulusToComplete`  
 Used in the provided automated training implementation to yield until a single round of training stimulus is complete, whether discrete or for a set period of time, as is the case for continual stimulus paradigms.
 
 ## Specific Paradigm Behaviours
@@ -89,7 +89,7 @@ It is also possible to write a controller behaviour based on one of the built-in
 ### `ContinualStimulusControllerBehavior`
 Any paradigm using a looping stimulus routine which will continue running until it is stopped, such as SSVEP or Motor Imagery, inherits from `ContinualStimulusControllerBehavior`. This class provides a skeleton for training, stimulus, and the relevant markers within this frame.
 
-#### `SendEpochMarker`
+- `SendEpochMarker`  
 Send a single marker denoting the start of a training or classification epoch.
 ```cs
 // SSVEPControllerBehavior.cs
@@ -99,32 +99,32 @@ protected override void SendWindowMarker(int trainingIndex = -1)
     realFlashingFrequencies, trainingIndex
 );
 ```
-#### `UpdateStimulus`
+- `UpdateStimulus`  
 Update the presentation state of stimulus objects or other prompt, used in frequency stimulus paradigms to update which objects should be 'on' or 'off' based on their assigned frequencies. Called every frame stimulus is running. Can be used as a contextual stand-in for `Update`.
 
 # Stimulus Presenting Objects *- `SPO`*
 Flashes, moves, rotates, changed colour, or otherwise displays a change when prompted by a controller behaviour. The example behaviour is to flash 'on' or 'off' between two colours. Arbitrary behaviour can be implemented by extending the base `SPO` class, or by using the provided Unity events they invoke. Be aware that overriding base methods without calling their base implementations will break the events.
 
-## `StartStimulus`
+- `StartStimulus`  
 Turn stimulus 'on'. A single, instant toggle. The overarching stimulus routine is handled by the controller behaviour.
 
-## `StopStimulus`
+- `StopStimulus`  
 Turn stimulus 'off'.
 
-## `Select`
+- `Select`  
 Provide feedback for the selection of this object
 
-## `OnTrainTarget`
+- `OnTrainTarget`  
 Display discrete or continuous prompt indicating this object as the one being targeted for training.
 
-## OffTrainTarget`
+- `OffTrainTarget`  
 Reset display as altered by `OnTrainTarget`
 
 ## Procedural SPO Generation *- `SPOFactory`*
 Programmaticly creates a set of stimulus presenting objects for use by a controller behaviour. A simple grid factory is provided and used in samples, but the base class provides a skeleton to implement whatever creation, placement, or initialization of SPO prefabs is desired.
 
-### `InstantiateConfiguredObjects`
+- `InstantiateConfiguredObjects`  
 Create and configure stimulus objects using assigned prefab.
 
-### `InstantiateObject`
+- `InstantiateObject`  
 Internal method: creates and returns an instance of the SPO prefab assigned in the inspector
