@@ -15,13 +15,15 @@ OutStream.PushCommandMarker<TrialStartedMarker>();
 // or
 OutStream.PushMarker(new TrialStartedMarker());
 
-OutStream.PushMIMarker(1, 2.5f, 0);
+OutStream.PushMITrainingMarker(1, 0, 2.5f);
 //or
-MIEventMarker marker = new(1, 3.2f, 0);
-marker.WindowLength = 2.5f;
+MIEventMarker marker = new(1, 0, 3.2f);
+marker.EpochLength = 2.5f;
 OutStream.PushMarker(marker);
+
+OutStream.PushMIClassificationMarker(1, 1.5f);
 ```
-***`Push..Marker` method arguments may not be ordered the same as markers they output.***  
+***`Push..TrainingMarker` methods will not trigger predictions.***  
 `PushString` can also be used to send a raw marker directly, outside of the defined types.
 
 ## Object/Class Indexing
