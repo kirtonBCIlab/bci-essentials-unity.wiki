@@ -103,21 +103,21 @@ protected override void SendWindowMarker(int trainingIndex = -1)
 Update the presentation state of stimulus objects or other prompt, used in frequency stimulus paradigms to update which objects should be 'on' or 'off' based on their assigned frequencies. Called every frame stimulus is running. Can be used as a contextual stand-in for `Update`.
 
 # Stimulus Presenting Objects *- `SPO`*
-Flashes, moves, rotates, changed colour, or otherwise displays a change when prompted by a controller behaviour. The example behaviour is to flash 'on' or 'off' between two colours. Arbitrary behaviour can be implemented by extending the base `SPO` class, or by using the provided Unity events they invoke. Be aware that overriding base methods without calling their base implementations will break the events.
+Flashes, moves, rotates, changed colour, or otherwise displays a change when prompted by a controller behaviour. The example behaviour is to flash 'on' or 'off' between two colours. Arbitrary behaviour can be implemented by extending the base `SPO` class, or by using the provided Unity events they invoke. Code-based behaviour is implemented by overriding virtual enumerator methods:
 
-- `StartStimulus`  
-Turn stimulus 'on'. A single, instant toggle. The overarching stimulus routine is handled by the controller behaviour.
-
-- `StopStimulus`  
-Turn stimulus 'off'.
-
-- `Select`  
+- `RunSelectedRoutine`  
 Provide feedback for the selection of this object
 
-- `OnTrainTarget`  
+- `RunStartStimulusRoutine`  
+Turn stimulus 'on'. A single, instant toggle. The overarching stimulus routine is handled by the controller behaviour.
+
+- `RunStopStimulusRoutine`  
+Turn stimulus 'off'.
+
+- `RunTargetedRoutine`  
 Display discrete or continuous prompt indicating this object as the one being targeted for training.
 
-- `OffTrainTarget`  
+- `RunUntargetedRoutine`  
 Reset display as altered by `OnTrainTarget`
 
 ## Procedural SPO Generation *- `SPOFactory`*
