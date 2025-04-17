@@ -21,7 +21,8 @@ MIEventMarker marker = new(1, 3.2f, 0);
 marker.WindowLength = 2.5f;
 OutStream.PushMarker(marker);
 ```
-***`Push..Marker` method arguments may not be ordered the same as markers they output.***
+***`Push..Marker` method arguments may not be ordered the same as markers they output.***  
+`PushString` can also be used to send a raw marker directly, outside of the defined types.
 
 ## Object/Class Indexing
 Provided marker classes and write methods are 0-indexed in regards to objects/classes, and will *"translate"* to the 1-indexed markers and response python back-end expects. This *"translation"* has to be done manually if working with raw marker strings.
