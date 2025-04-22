@@ -89,14 +89,13 @@ It is also possible to write a controller behaviour based on one of the built-in
 ### `ContinualStimulusControllerBehavior`
 Any paradigm using a looping stimulus routine which will continue running until it is stopped, such as SSVEP or Motor Imagery, inherits from `ContinualStimulusControllerBehavior`. This class provides a skeleton for training, stimulus, and the relevant markers within this frame.
 
-- `SendEpochMarker`  
+- `SendTrainingMarker` / `SendClassificationMarker`  
 Send a single marker denoting the start of a training or classification epoch.
 ```cs
 // SSVEPControllerBehavior.cs
-protected override void SendWindowMarker(int trainingIndex = -1)
-=> MarkerWriter.PushSSVEPMarker(
-    SPOCount, windowLength,
-    realFlashingFrequencies, trainingIndex
+protected override void SendClassificationMarker()
+=> MarkerWriter.PushSSVEPClassificationMarker(
+    SPOCount, epochLength, realFlashingFrequencies
 );
 ```
 - `UpdateStimulus`  
