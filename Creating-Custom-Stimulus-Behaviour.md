@@ -120,10 +120,15 @@ Display discrete or continuous prompt indicating this object as the one being ta
 Reset display as altered by `OnTrainTarget`
 
 ## Procedural SPO Generation *- `SPOFactory`*
-Programmaticly creates a set of stimulus presenting objects for use by a controller behaviour. A simple grid factory is provided and used in samples, but the base class provides a skeleton to implement whatever creation, placement, or initialization of SPO prefabs is desired.
+Programmatically creates a set of stimulus presenting objects for use by a controller behaviour. A simple grid factory is provided and used in samples, but the base class provides a skeleton to implement whatever creation, placement, or initialization of SPO prefabs is desired.
 
 - `InstantiateConfiguredObjects`  
 Create and configure stimulus objects using assigned prefab.
 
 - `InstantiateObject`  
 Internal method: creates and returns an instance of the SPO prefab assigned in the inspector
+
+*An SPO Factory is a `ScriptableObject` which are created, edited, and used as a sort of configuration file. Don't forget to add the following attribute yo your custom factory class to let you create an instance in the project view context menu.*
+```cs
+[CreateAssetMenu(menuName = "SPO Setup/My SPO Factory", fileName = "My SPO Factory")]
+```
