@@ -126,7 +126,8 @@ Programmatically creates a set of stimulus presenting objects for use by a contr
 Create and configure stimulus objects using assigned prefab.
 
 - `InstantiateObject`  
-Internal method: creates and returns an instance of the SPO prefab assigned in the inspector
+Internal method: creates and returns an instance of the SPO prefab assigned in the inspector  
+*(tracks created objects for object population and cleanup)*
 
 *An SPO Factory is a `ScriptableObject` which are created, edited, and used as a sort of configuration file. Don't forget to add the following attribute yo your custom factory class to let you create an instance in the project view context menu.*
 ```cs
