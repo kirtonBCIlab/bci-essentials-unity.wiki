@@ -10,8 +10,8 @@ The following steps will guide you through the creation of a skeleton project to
 2. Install the [LSL4Unity Package](https://github.com/labstreaminglayer/LSL4Unity) using git URL: `https://github.com/labstreaminglayer/LSL4Unity.git` through the Unity package manager
 3. Clone this repository into your project's `Packages` folder as `com.bci4kids.bciessentials` - ***The Folder Name Has to Match***
     - `git clone https://github.com/kirtonBCIlab/bci-essentials-unity.git Packages\com.bci4kids.bciessentials`
-4. Make a symbolic link `Assets/Samples` pointing to `Packages/com.bci4kids.bciessentials/Samples~`
-   - Windows: `mklink /d Assets\Samples ..\Packages\com.bci4kids.bciessentials\Samples~`
+4. Make a symlink or directory junction `Assets/Samples` pointing to "Your/Unity/Project/Path/Packages/com.bci4kids.bciessentials/Samples~"
+   - Windows: `mklink /d Assets\Samples "%cd%\Packages\com.bci4kids.bciessentials\Samples~"
    - MacOs/Linux: `ln -s -- "${pwd}/Packages/com.bci4kids.bciessentials/Samples~" Assets/Samples`
 
 *This will enable you to see and edit project samples in the Unity editor*
@@ -76,7 +76,7 @@ git clone https://github.com/kirtonBCIlab/bci-essentials-unity.git Packages\com.
 echo Packages cloned.
 echo Creating symbolic link to Samples~ folder...
 
-mklink /d Assets\Samples ..\Packages\com.bci4kids.bciessentials\Samples~ || goto :symlinkError
+mklink /j Assets\Samples "%cd%\Packages\com.bci4kids.bciessentials\Samples~" || goto :junctionError
 
 echo Link Created.
 echo You're good to go!
@@ -95,8 +95,8 @@ echo Failed to create project.
 pause
 goto :end
 
-:symlinkError
-echo Failed to create symlink to samples.
+:junctionError
+echo Failed to create directory junction for samples.
 pause
 goto :end
 
